@@ -27,6 +27,8 @@ mod export;
 mod font_policy;
 mod gpu;
 mod memory_allocator;
+#[cfg(target_os = "linux")]
+mod printing;
 mod recent;
 mod rotate;
 mod search_highlight;
@@ -91,6 +93,11 @@ struct ReaderApp {
     notice: Option<(String, bool)>,
     notice_generation: u64,
     exporting: bool,
+    /// Printer discovery, print settings, or a job is in progress.
+    #[cfg(target_os = "linux")]
+    printing: bool,
+    #[cfg(target_os = "linux")]
+    print_dialog: Option<app::print::PrintDialog>,
     focus_handle: FocusHandle,
     focused: bool,
     viewport: Size<Pixels>,
@@ -339,6 +346,10 @@ impl ReaderApp {
             notice: None,
             notice_generation: 0,
             exporting: false,
+            #[cfg(target_os = "linux")]
+            printing: false,
+            #[cfg(target_os = "linux")]
+            print_dialog: None,
             focus_handle: cx.focus_handle(),
             focused: false,
             viewport,

@@ -1,6 +1,29 @@
 use crate::*;
+#[cfg(target_os = "linux")]
+use gpui_kit::base::Disableable;
 
 impl ReaderApp {
+    /// The print entry is Linux-only; other targets render no button at all.
+    #[cfg(target_os = "linux")]
+    fn print_button(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let p = self.palette();
+        let state = self.print_ui_state();
+        let tooltip = state
+            .reason
+            .map_or_else(|| "打印当前文档 (Ctrl+P)".to_string(), str::to_string);
+
+        Button::new("print")
+            .ghost()
+            .small()
+            .compact()
+            .text_color(rgb(p.text_secondary))
+            .icon(IconName::Printer)
+            .label(if self.printing { "打印中" } else { "打印" })
+            .tooltip(tooltip)
+            .disabled(!state.enabled)
+            .on_click(cx.listener(Self::on_print))
+    }
+
     pub(crate) fn titlebar(&self, corners: Corners<Pixels>) -> impl IntoElement {
         let p = self.palette();
         div()
@@ -310,17 +333,16 @@ impl ReaderApp {
                     .on_click(cx.listener(Self::on_toggle_search)),
             )
             .child(div().flex_1())
-            .child(
-                Button::new("print")
-                    .ghost()
-                    .small()
-                    .compact()
-                    .text_color(rgb(p.text_secondary))
-                    .icon(IconName::Printer)
-                    .label("打印")
-                    .tooltip("打印（即将支持）")
-                    .on_click(cx.listener(Self::on_noop)),
-            )
+            .child({
+                #[cfg(target_os = "linux")]
+                {
+                    self.print_button(cx)
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    div()
+                }
+            })
             .child(
                 Button::new("export")
                     .ghost()

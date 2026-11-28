@@ -4,6 +4,7 @@ pub(crate) use display::seal_appearance;
 mod fonts;
 mod memory;
 mod parse;
+mod print;
 mod raster;
 mod renderer;
 mod svg;

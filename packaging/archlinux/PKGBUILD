@@ -27,6 +27,8 @@ makedepends=('git' 'rust' 'cargo' 'pkgconf' 'cmake')
 optdepends=(
   'vulkan-driver: Vulkan implementation for your GPU'
   'noto-fonts-cjk: CJK fallback fonts for the interface and documents'
+  'cups: printer discovery and direct printing'
+  'xdg-desktop-portal: system print dialog with a print-capable desktop backend'
 )
 provides=('vofdreader')
 conflicts=('vofdreader')

@@ -24,6 +24,7 @@ pub(crate) use fonts::*;
 pub(crate) use images::*;
 pub(super) use ops::Op;
 pub(crate) use ops::Prepared;
+pub(crate) use path::{build_path, gradient_shader, opacity_u8, round4, stroke_style};
 
 /// Glyph outlines and font choices shared by all pages of one renderer.
 #[derive(Default)]

@@ -13,5 +13,13 @@ image = { version = "0.25", default-features = false }
 serde.workspace = true
 serde_json.workspace = true
 
+# The print portal is Linux-only. `async-io` is the same zbus backend gpui
+# already uses, so this adds no extra runtime to the application.
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.13", default-features = false, features = ["async-io", "print"] }
+futures-util = "0.3"
+raw-window-handle = "0.6"
+tempfile.workspace = true
+
 [dev-dependencies]
 tempfile.workspace = true

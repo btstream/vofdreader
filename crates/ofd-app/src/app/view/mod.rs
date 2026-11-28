@@ -369,6 +369,11 @@ impl Render for ReaderApp {
             .child(body)
             .child(self.status_bar(window.viewport_size(), corners))
             .child(self.info_dialog(cx))
+            .when(cfg!(target_os = "linux"), |view| {
+                #[cfg(target_os = "linux")]
+                let view = view.child(self.print_settings_dialog(cx));
+                view
+            })
             .child(self.settings_dialog(window.viewport_size(), cx))
     }
 }

@@ -196,8 +196,6 @@ impl ReaderApp {
         cx.notify();
     }
 
-    pub(crate) fn on_noop(&mut self, _: &ClickEvent, _: &mut Window, _: &mut Context<Self>) {}
-
     pub(crate) fn on_key_down(
         &mut self,
         event: &KeyDownEvent,
@@ -206,6 +204,13 @@ impl ReaderApp {
     ) {
         let key = event.keystroke.key.as_str();
         let modifiers = &event.keystroke.modifiers;
+        #[cfg(target_os = "linux")]
+        if self.print_dialog.is_some() {
+            if key == "escape" {
+                self.cancel_print_settings(window, cx);
+            }
+            return;
+        }
         if self.settings_open {
             if key == "escape" {
                 self.close_settings(cx);
@@ -229,6 +234,11 @@ impl ReaderApp {
         }
         if key == "o" && (modifiers.control || modifiers.platform) {
             self.prompt_open(cx);
+            return;
+        }
+        #[cfg(target_os = "linux")]
+        if key == "p" && (modifiers.control || modifiers.platform) {
+            self.start_print(window, cx);
             return;
         }
         if key == "w" && (modifiers.control || modifiers.platform) {

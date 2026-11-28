@@ -4399,9 +4399,12 @@ dependencies = [
 name = "ofd-app"
 version = "0.3.0"
 dependencies = [
+ "ashpd",
+ "futures-util",
  "gpui-kit",
  "image",
  "ofd-core",
+ "raw-window-handle",
  "serde",
  "serde_json",
  "tempfile",
