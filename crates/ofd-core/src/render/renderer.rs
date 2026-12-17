@@ -616,7 +616,7 @@ impl PageRenderer {
 pub(crate) fn pixmap_to_raster(pixmap: resvg::tiny_skia::Pixmap) -> RasterPage {
     let (width, height) = (pixmap.width(), pixmap.height());
     let mut bgra = pixmap.take();
-    for pixel in bgra.chunks_exact_mut(4) {
+    for pixel in bgra.as_chunks_mut::<4>().0 {
         let alpha = pixel[3] as u32;
         if alpha == 255 {
             // Page pixels are almost all opaque; skip the division.

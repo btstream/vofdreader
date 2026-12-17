@@ -119,5 +119,6 @@ pub(crate) fn apply_component_theme(dark: bool, ui_font: &font_policy::UiFont, c
         theme.colors.background = rgb(p.bg).into();
         theme.font_family = ui_font.family.clone();
         theme.radius = px(8.0);
+        theme.window_radius = px(5.0);
     });
 }

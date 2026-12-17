@@ -137,7 +137,13 @@ fn direct_backend_matches_svg_backend() {
         let b = new.rasterize(&doc, 0, dpi).unwrap();
         assert_eq!((a.width, a.height), (b.width, b.height));
         let mut over = 0;
-        for (pa, pb) in a.bgra.chunks_exact(4).zip(b.bgra.chunks_exact(4)) {
+        for (pa, pb) in a
+            .bgra
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .zip(b.bgra.as_chunks::<4>().0)
+        {
             if (0..4).any(|i| pa[i].abs_diff(pb[i]) > 32) {
                 over += 1;
             }

@@ -6,8 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  # Keep in sync with the local development toolchain (rustc -vV).
-  RUST_TOOLCHAIN: nightly-2026-05-29
+  RUST_TOOLCHAIN: nightly
 
 jobs:
   test:

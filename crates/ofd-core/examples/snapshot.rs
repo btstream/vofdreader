@@ -61,7 +61,12 @@ fn main() {
             }
             let mut peak = 0u8;
             let mut over = 0usize;
-            for (a, b) in old[8..].chunks_exact(4).zip(bytes[8..].chunks_exact(4)) {
+            for (a, b) in old[8..]
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .zip(bytes[8..].as_chunks::<4>().0)
+            {
                 let d = (0..4).map(|i| a[i].abs_diff(b[i])).max().unwrap();
                 peak = peak.max(d);
                 over += usize::from(d > 32);

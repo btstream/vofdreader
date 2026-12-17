@@ -431,7 +431,7 @@ fn main() {
             };
 
             let ui_font = font_policy::ui_font();
-            cx.open_window(options, {
+            let open_task = cx.open_window(options, {
                 let initial = initial.clone();
                 let instance_rx = instance_rx;
                 let settings = settings.clone();
@@ -478,8 +478,14 @@ fn main() {
                         gpui_kit::base::Root::new(reader, window, cx).bg(transparent_black())
                     })
                 }
+            });
+            cx.spawn(async move |cx| {
+                if let Err(err) = open_task.await {
+                    eprintln!("无法创建 VofdReader 窗口: {err}");
+                    cx.update(|cx| cx.quit());
+                }
             })
-            .expect("无法创建 VofdReader 窗口");
+            .detach();
 
             cx.activate(true);
         });

@@ -116,8 +116,10 @@ fn clips_and_shadings_match_svg_backend() {
         assert_eq!((a.width, a.height), (b.width, b.height));
         let over = a
             .bgra
-            .chunks_exact(4)
-            .zip(b.bgra.chunks_exact(4))
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .zip(b.bgra.as_chunks::<4>().0)
             .filter(|(pa, pb)| (0..4).any(|i| pa[i].abs_diff(pb[i]) > 32))
             .count();
         let pixels = (a.width * a.height) as usize;

@@ -1210,7 +1210,7 @@ fn write_image_object(pdf: &mut Pdf, pixmap: &sk::Pixmap) -> Result<Ref> {
     let mut rgb = Vec::with_capacity(width as usize * height as usize * 3);
     let mut alpha = Vec::new();
     let mut has_alpha = false;
-    for pixel in pixels.chunks_exact(4) {
+    for pixel in pixels.as_chunks::<4>().0 {
         let a = pixel[3];
         if a == 255 {
             rgb.extend_from_slice(&pixel[..3]);
@@ -1221,7 +1221,7 @@ fn write_image_object(pdf: &mut Pdf, pixmap: &sk::Pixmap) -> Result<Ref> {
             if !has_alpha {
                 has_alpha = true;
                 alpha = Vec::with_capacity(width as usize * height as usize);
-                for previous in rgb.chunks_exact(3) {
+                for previous in rgb.as_chunks::<3>().0 {
                     let _ = previous;
                     alpha.push(255);
                 }

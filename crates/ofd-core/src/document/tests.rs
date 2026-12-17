@@ -41,7 +41,9 @@ fn signed_value_ofd_seal_is_visible_and_transparent() {
         let actual = renderer.rasterize_region(&doc, 0, dpi, region).unwrap();
         let before = baseline.rasterize_region(&bare, 0, dpi, region).unwrap();
         let red_pixels = |data: &[u8]| {
-            data.chunks_exact(4)
+            data.as_chunks::<4>()
+                .0
+                .iter()
                 .filter(|p| p[2] > 150 && p[1] < 100 && p[0] < 100 && p[3] > 150)
                 .count()
         };

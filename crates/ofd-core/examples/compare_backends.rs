@@ -69,9 +69,11 @@ fn main() {
             let mut diff = vec![0u8; a.bgra.len()];
             for ((pa, pb), pd) in a
                 .bgra
-                .chunks_exact(4)
-                .zip(b.bgra.chunks_exact(4))
-                .zip(diff.chunks_exact_mut(4))
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .zip(b.bgra.as_chunks::<4>().0)
+                .zip(diff.as_chunks_mut::<4>().0)
             {
                 let d = (0..4).map(|i| pa[i].abs_diff(pb[i])).max().unwrap();
                 peak = peak.max(d);

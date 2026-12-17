@@ -112,8 +112,10 @@ pub(crate) fn decode_webp(data: &[u8]) -> Option<sk::Pixmap> {
     } else {
         for (dst, src) in pixmap
             .data_mut()
-            .chunks_exact_mut(4)
-            .zip(frame.chunks_exact(3))
+            .as_chunks_mut::<4>()
+            .0
+            .iter_mut()
+            .zip(frame.as_chunks::<3>().0)
         {
             dst[..3].copy_from_slice(src);
             dst[3] = 255;
@@ -123,7 +125,12 @@ pub(crate) fn decode_webp(data: &[u8]) -> Option<sk::Pixmap> {
 }
 
 pub(crate) fn premultiply_rgba(src: &[u8], dst: &mut [u8]) {
-    for (dst, src) in dst.chunks_exact_mut(4).zip(src.chunks_exact(4)) {
+    for (dst, src) in dst
+        .as_chunks_mut::<4>()
+        .0
+        .iter_mut()
+        .zip(src.as_chunks::<4>().0)
+    {
         let alpha = f64::from(src[3]) / 255.0;
         dst[0] = (f64::from(src[0]) * alpha + 0.5) as u8;
         dst[1] = (f64::from(src[1]) * alpha + 0.5) as u8;

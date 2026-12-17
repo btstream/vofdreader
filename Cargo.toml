@@ -21,7 +21,3 @@ tempfile = "3"
 lto = "thin"
 strip = true
 codegen-units = 1
-
-[patch.crates-io]
-# GPUI Kit 0.9 wraps every Root in its own square client decoration.
-gpui-component = { path = "vendor/gpui-component" }

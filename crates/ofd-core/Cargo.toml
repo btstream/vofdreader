@@ -14,10 +14,10 @@ roxmltree.workspace = true
 thiserror.workspace = true
 zip.workspace = true
 # Same version as GPUI so the desktop app compiles one renderer stack; bump
-# only together with gpui-pre. SVG is generated in memory, never read as
+# only together with gpui-kit / gpui. SVG is generated in memory, never read as
 # gzip-compressed SVGZ. Keep text,
 # system/embedded fonts and raster images; use resvg's matching usvg re-export.
-resvg = { version = "=0.46.0", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
+resvg = { version = "0.49", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
 base64 = { version = "0.22", default-features = false, features = ["std"] }
 # Embedded SFNT/CFF outlines, sparse CID mapping, cmaps and collection faces.
 ttf-parser = "0.25"

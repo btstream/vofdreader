@@ -329,9 +329,13 @@ pub(crate) fn gradient_shader(shading: &Shading, opacity: f64) -> Option<sk::Sha
             sk::Transform::identity(),
         ),
         ShadingKind::Radial {
-            start, end, radius, ..
+            start,
+            start_radius,
+            end,
+            radius,
         } => sk::RadialGradient::new(
             point(start),
+            start_radius as f32,
             point(end),
             radius as f32,
             stops,

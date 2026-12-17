@@ -11,7 +11,6 @@ use crate::xml::parse_xml;
 
 use super::fonts::*;
 use super::parse::*;
-use super::renderer::*;
 use super::svg::*;
 use super::text::*;
 

@@ -18,7 +18,7 @@ use super::{PrintFailure, PrintUiState};
 
 /// Minimal executor: the fake portal never yields a pending future.
 fn block_on<F: Future>(future: F) -> F::Output {
-    let mut future = Box::pin(future);
+    let mut future = std::pin::pin!(future);
     let waker = Waker::noop();
     let mut context = Context::from_waker(waker);
     loop {
